@@ -1,0 +1,14 @@
+# Build artifacts
+bin/
+obj/
+.vs/
+packages/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Secrets
+.env
