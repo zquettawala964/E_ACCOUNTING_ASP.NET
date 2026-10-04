@@ -1,0 +1,825 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="E_Accounting.CA.Site" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E - ACCOUNTING</title>
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #F9F7FF;
+            color: #123354;
+        }
+
+        .application {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+
+        .header {
+            height: 60px;
+            min-height: 60px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E1E2E7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 18px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .header-left,
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-left {
+            gap: 13px;
+        }
+
+        .header-right {
+            gap: 14px;
+        }
+
+        .menu-button {
+            width: 32px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .menu-button span {
+            width: 24px;
+            height: 3px;
+            display: block;
+            background: #123354;
+            border-radius: 4px;
+        }
+
+        .header-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .8px;
+            color: #123354;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .header-title:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .header-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #123354;
+            text-decoration: none;
+        }
+
+        .header-icon svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* MAIN LAYOUT */
+
+        .body-area {
+            display: flex;
+            flex: 1;
+            min-height: calc(100vh - 60px);
+            position: relative;
+        }
+
+        /* DRAWER OVERLAY */
+
+        .drawer-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1900;
+        }
+
+        .drawer-overlay.show {
+            display: block;
+        }
+
+        /* SLIDING DRAWER */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 30%;
+            max-width: 370px;
+            min-width: 260px;
+            height: 100vh;
+            height: 100dvh;
+            background: #FFFFFF;
+            z-index: 2000;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            overscroll-behavior: none;
+            border: none;
+            border-radius: 0;
+            transform: translateX(-105%);
+            transition: transform .3s ease;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.12);
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+
+        .sidebar::-webkit-scrollbar,
+        .sidebar *::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        /* DRAWER HEADING */
+
+        .sidebar-heading {
+            height: 54px;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #123354;
+            background: #FFFFFF;
+            border-bottom: 1px solid #D5DDE5;
+            white-space: nowrap;
+        }
+
+        /* DRAWER MENU */
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding: 8px 10px;
+            overflow: visible !important;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: clamp(34px, 5.5vh, 44px);
+            min-height: 0;
+            flex-shrink: 0;
+            padding: 0 12px;
+            color: #123354;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            border-radius: 5px;
+            transition: background .2s ease;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #E5EEF6;
+            color: #123354;
+        }
+
+        .sidebar-icon {
+            width: 25px;
+            min-width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #183B70;
+            flex-shrink: 0;
+        }
+
+        .sidebar-icon svg {
+            width: 22px;
+            height: 22px;
+            display: block;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .sidebar-arrow {
+            margin-left: auto;
+            flex-shrink: 0;
+            font-size: 23px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        /* PAGE CONTENT */
+
+        .content {
+            flex: 1;
+            min-width: 0;
+            padding: 25px 20px 40px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #123354;
+        }
+
+        .page-description {
+            font-size: 13px;
+            color: #596273;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #071A2B;
+            color: #FFFFFF;
+            padding: 20px 28px;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .footer-columns {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            letter-spacing: .6px;
+            margin-bottom: 10px;
+        }
+
+        .footer-link {
+            display: block;
+            color: #AAB8C8;
+            text-decoration: none;
+            font-size: 15px;
+            line-height: 27px;
+        }
+
+        .footer-link:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.12);
+            margin-top: 16px;
+            padding-top: 12px;
+            text-align: center;
+            font-size: 14px;
+            color: #AAB8C8;
+        }
+
+        /* TABLET AND MOBILE */
+
+        @media (max-width: 650px) {
+            .header {
+                height: 60px;
+                min-height: 60px;
+                padding: 0 14px;
+            }
+
+            .header-left {
+                gap: 12px;
+            }
+
+            .header-title {
+                font-size: 18px;
+            }
+
+            .header-right {
+                gap: 6px;
+            }
+
+            .header-icon {
+                width: 34px;
+                height: 38px;
+            }
+
+            .header-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .body-area {
+                min-height: calc(100vh - 60px);
+            }
+
+            .sidebar {
+                width: 38%;
+                min-width: 230px;
+            }
+
+            .sidebar-heading {
+                height: 56px;
+                min-height: 56px;
+                padding: 0 12px;
+                font-size: 18px;
+            }
+
+            .sidebar-menu {
+                gap: 3px;
+                padding: 8px 7px;
+            }
+
+            .sidebar-link {
+                height: clamp(34px, 6vh, 44px);
+                padding: 0 10px;
+                gap: 8px;
+                font-size: 14px;
+            }
+
+            .sidebar-icon {
+                width: 26px;
+                min-width: 26px;
+                height: 28px;
+            }
+
+            .sidebar-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .sidebar-arrow {
+                font-size: 22px;
+            }
+
+            .content {
+                padding: 20px 12px 35px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .footer {
+                padding: 18px 16px;
+            }
+
+            .footer-columns {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                row-gap: 22px;
+            }
+
+            .footer-column h3 {
+                font-size: 17px;
+            }
+
+            .footer-link {
+                font-size: 14px;
+                line-height: 25px;
+            }
+
+            .footer-bottom {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .header-title {
+                font-size: 15px;
+            }
+
+            .menu-button {
+                width: 28px;
+            }
+
+            .menu-button span {
+                width: 23px;
+            }
+
+            .header-left {
+                gap: 9px;
+            }
+
+            .header-right {
+                gap: 2px;
+            }
+
+            .sidebar {
+                width: 78%;
+                max-width: 280px;
+            }
+
+            .sidebar-heading {
+                height: 48px;
+                min-height: 48px;
+                padding: 0 7px;
+                font-size: 12px;
+            }
+
+            .sidebar-menu {
+                gap: 2px;
+                padding: 6px 5px;
+            }
+
+            .sidebar-link {
+                height: clamp(30px, 5.6vh, 38px);
+                padding: 0 5px;
+                gap: 4px;
+                font-size: 10px;
+            }
+
+            .sidebar-icon {
+                width: 22px;
+                min-width: 22px;
+                height: 24px;
+            }
+
+            .sidebar-icon svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .sidebar-arrow {
+                font-size: 20px;
+            }
+
+            .footer {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .footer-columns {
+                gap: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sidebar {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<form id="form1" runat="server" novalidate="novalidate">
+    <div class="application">
+
+        <!-- DRAWER OVERLAY -->
+
+        <div id="drawerOverlay"
+             class="drawer-overlay"
+             onclick="toggleDrawer()">
+        </div>
+
+        <!-- HEADER -->
+
+        <header class="header">
+            <div class="header-left">
+                <a href="javascript:void(0);"
+                   class="menu-button"
+                   onclick="toggleDrawer(); return false;"
+                   title="Toggle Sidebar"
+                   aria-label="Toggle Sidebar"
+                   aria-expanded="false"
+                   id="menuButton">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </a>
+
+                <a href="Dashboard.aspx"
+                   class="header-title"
+                   title="Go to Dashboard">E - ACCOUNTING</a>
+            </div>
+
+            <div class="header-right">
+
+                <!-- NOTIFICATIONS -->
+
+                <a href="<%= ResolveUrl("~/CA/Notifications.aspx") %>"
+                   class="header-icon"
+                   title="Notifications"
+                   aria-label="Notifications">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                    </svg>
+                </a>
+
+                <!-- PROFILE -->
+
+                <a href="<%= ResolveUrl("~/CA/Profile.aspx") %>"
+                   class="header-icon"
+                   title="Profile"
+                   aria-label="Profile">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="10" r="3"/>
+                        <path d="M7 20.66V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.66"/>
+                    </svg>
+                </a>
+            </div>
+        </header>
+
+        <!-- SIDEBAR AND PAGE CONTENT -->
+
+        <div class="body-area">
+            <aside id="sidebar"
+                   class="sidebar"
+                   aria-label="Main navigation">
+
+                <div class="sidebar-heading">
+                    E - ACCOUNTING
+                </div>
+
+                <nav class="sidebar-menu">
+
+                    <!-- CLIENTS -->
+
+                    <a href="<%= ResolveUrl("~/CA/Clients.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </span>
+                        <span>Clients</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- NOTIFICATION PUSH -->
+
+                    <a href="<%= ResolveUrl("~/CA/NotificationPush.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M10.27 21a2 2 0 0 0 3.46 0"/>
+                                <path d="M22 8c0-2.3-.8-4.3-2-6"/>
+                                <path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/>
+                                <path d="M4 2C2.8 3.7 2 5.7 2 8"/>
+                            </svg>
+                        </span>
+                        <span>Notification Push</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- DOCUMENTS -->
+
+                    <a href="<%= ResolveUrl("~/CA/Documents.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/>
+                                <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                                <path d="M10 9H8"/>
+                                <path d="M16 13H8"/>
+                                <path d="M16 17H8"/>
+                            </svg>
+                        </span>
+                        <span>Documents</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- TICKET RAISE -->
+
+                    <a href="<%= ResolveUrl("~/CA/TicketRaise.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/>
+                                <path d="M13 5v2"/>
+                                <path d="M13 11v2"/>
+                                <path d="M13 17v2"/>
+                            </svg>
+                        </span>
+                        <span>Ticket Raise</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- SERVICES -->
+
+                    <a href="<%= ResolveUrl("~/CA/AccountingServices.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+                                <path d="M21 16v2a4 4 0 0 1-4 4h-5"/>
+                            </svg>
+                        </span>
+                        <span>Services</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- PROGRESS REPORT -->
+
+                    <a href="<%= ResolveUrl("~/CA/ProgressReport.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 3v16a2 2 0 0 0 2 2h16"/>
+                                <path d="M18 17V9"/>
+                                <path d="M13 17V5"/>
+                                <path d="M8 17v-3"/>
+                            </svg>
+                        </span>
+                        <span>Progress Report</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- CALENDAR -->
+
+                    <a href="<%= ResolveUrl("~/CA/Calendar.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 2v4"/>
+                                <path d="M16 2v4"/>
+                                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                <path d="M3 10h18"/>
+                            </svg>
+                        </span>
+                        <span>Calendar</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- APPOINTMENTS -->
+
+                    <a href="<%= ResolveUrl("~/CA/Appointment.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </span>
+                        <span>Appointments</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- PAYMENT -->
+
+                    <a href="<%= ResolveUrl("~/CA/PaymentPending.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+                        </span>
+                        <span>Payment</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- SETTINGS -->
+
+                    <a href="<%= ResolveUrl("~/CA/EditProfile.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </span>
+                        <span>Settings</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                    <!-- LOGOUT -->
+
+                    <a href="<%= ResolveUrl("~/CA/Logout.aspx") %>"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16 17 21 12 16 7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                        </span>
+                        <span>Logout</span>
+                        <span class="sidebar-arrow">&#8250;</span>
+                    </a>
+
+                </nav>
+            </aside>
+
+            <!-- PAGE CONTENT -->
+
+            <main class="content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            <div class="footer-columns">
+
+                <div class="footer-column">
+                    <h3>FEATURES</h3>
+                    <a href="<%= ResolveUrl("~/CA/Clients.aspx") %>" class="footer-link">Clients</a>
+                    <a href="<%= ResolveUrl("~/CA/NotificationPush.aspx") %>" class="footer-link">Notification Push</a>
+                    <a href="<%= ResolveUrl("~/CA/Documents.aspx") %>" class="footer-link">Documents</a>
+                    <a href="<%= ResolveUrl("~/CA/TicketRaise.aspx") %>" class="footer-link">Ticket Raise</a>
+                    <a href="<%= ResolveUrl("~/CA/ProgressReport.aspx") %>" class="footer-link">Progress Report</a>
+                    <a href="<%= ResolveUrl("~/CA/Appointment.aspx") %>" class="footer-link">Appointments</a>
+                    <a href="<%= ResolveUrl("~/CA/PaymentPending.aspx") %>" class="footer-link">Payment</a>
+                    <a href="<%= ResolveUrl("~/CA/EditProfile.aspx") %>" class="footer-link">Settings</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>HELP &amp; GUIDES</h3>
+                    <a href="<%= ResolveUrl("~/CA/FAQ.aspx") %>" class="footer-link">FAQ</a>
+                    <a href="<%= ResolveUrl("~/CA/UserGuides.aspx") %>" class="footer-link">User Guides</a>
+                    <a href="<%= ResolveUrl("~/CA/ContactUs.aspx") %>" class="footer-link">Contact Us</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>FEEDBACKS</h3>
+                    <a href="<%= ResolveUrl("~/CA/Feedback.aspx") %>" class="footer-link">Feedback</a>
+                    <a href="<%= ResolveUrl("~/CA/RateUs.aspx") %>" class="footer-link">Rate Us</a>
+                    <a href="<%= ResolveUrl("~/CA/AboutUs.aspx") %>" class="footer-link">About Us</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>LEGAL</h3>
+                    <a href="<%= ResolveUrl("~/CA/TermsAndConditions.aspx") %>" class="footer-link">Terms and Conditions</a>
+                    <a href="<%= ResolveUrl("~/CA/PrivacyPolicy.aspx") %>" class="footer-link">Privacy Policy</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 E - ACCOUNTING
+            </div>
+        </footer>
+    </div>
+</form>
+
+<script>
+function toggleDrawer() {
+    var sidebar = document.getElementById("sidebar");
+    var overlay = document.getElementById("drawerOverlay");
+    var menuButton = document.getElementById("menuButton");
+
+    var isOpen = sidebar.classList.toggle("open");
+
+    overlay.classList.toggle("show", isOpen);
+    menuButton.setAttribute("aria-expanded", isOpen);
+    document.body.style.overflow = isOpen ? "hidden" : "";
+}
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        var sidebar = document.getElementById("sidebar");
+        var overlay = document.getElementById("drawerOverlay");
+        var menuButton = document.getElementById("menuButton");
+
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        menuButton.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+    }
+});
+</script>
+
+</body>
+</html>
