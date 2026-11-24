@@ -1,0 +1,890 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B5870DB8-FA4B-492F-BBF1-C060BBD3EE29}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>E_Accounting</RootNamespace>
+    <AssemblyName>E-Accounting</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44337</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\E_Accounting.mdf" />
+    <Content Include="App_Data\E_Accounting_log.ldf">
+      <DependentUpon>E_Accounting.mdf</DependentUpon>
+    </Content>
+    <Content Include="CA\AboutUs.aspx" />
+    <Content Include="CA\AccountingServices.aspx" />
+    <Content Include="CA\AddCalendar.aspx" />
+    <Content Include="CA\AddClient.aspx" />
+    <Content Include="CA\AddDocument.aspx" />
+    <Content Include="CA\AddNotification.aspx" />
+    <Content Include="CA\AddServices.aspx" />
+    <Content Include="CA\Appointment.aspx" />
+    <Content Include="CA\AppointmentClient.aspx" />
+    <Content Include="CA\AppointmentProgress.aspx" />
+    <Content Include="CA\Calendar.aspx" />
+    <Content Include="CA\CalendarClient.aspx" />
+    <Content Include="CA\ChangePassword.aspx" />
+    <Content Include="CA\ClientProfile.aspx" />
+    <Content Include="CA\Clients.aspx" />
+    <Content Include="CA\ContactUs.aspx" />
+    <Content Include="CA\Dashboard.aspx" />
+    <Content Include="CA\DocumentProgress.aspx" />
+    <Content Include="CA\Documents.aspx" />
+    <Content Include="CA\DocumentsVerification.aspx" />
+    <Content Include="CA\EditProfile.aspx" />
+    <Content Include="CA\FAQ.aspx" />
+    <Content Include="CA\Feedback.aspx" />
+    <Content Include="CA\ForgotPassword.aspx" />
+    <Content Include="CA\GSTReturns.aspx" />
+    <Content Include="CA\IncomeTaxReturn.aspx" />
+    <Content Include="CA\Login.aspx" />
+    <Content Include="CA\NotificationClient.aspx" />
+    <Content Include="CA\NotificationPush.aspx" />
+    <Content Include="CA\Notifications.aspx" />
+    <Content Include="CA\NotificationSetting.aspx" />
+    <Content Include="CA\PaymentCompleted.aspx" />
+    <Content Include="CA\PaymentPending.aspx" />
+    <Content Include="CA\PrivacyPolicy.aspx" />
+    <Content Include="CA\Profile.aspx" />
+    <Content Include="CA\ProgressReport.aspx" />
+    <Content Include="CA\RateUs.aspx" />
+    <Content Include="CA\ServicesProgress.aspx" />
+    <Content Include="CA\SharedDocuments.aspx" />
+    <Content Include="CA\SignUp.aspx" />
+    <Content Include="CA\Splash.aspx" />
+    <Content Include="CA\TCSReturns.aspx" />
+    <Content Include="CA\TDSReturns.aspx" />
+    <Content Include="CA\TermsAndConditions.aspx" />
+    <Content Include="CA\TicketClient.aspx" />
+    <Content Include="CA\TicketProgress.aspx" />
+    <Content Include="CA\TicketRaise.aspx" />
+    <Content Include="CA\UserGuide.aspx" />
+    <Content Include="CA\Verification.aspx" />
+    <Content Include="CA\Logout.aspx" />
+    <Content Include="CA\ResetPassword.aspx" />
+    <Content Include="Client\AboutUs.aspx" />
+    <Content Include="Client\AccountingServices.aspx" />
+    <Content Include="Client\Appointment.aspx" />
+    <Content Include="Client\AppointmentsProgress.aspx" />
+    <Content Include="Client\Calendar.aspx" />
+    <Content Include="Client\ChangePassword.aspx" />
+    <Content Include="Client\ContactUs.aspx" />
+    <Content Include="Client\content\site.css" />
+    <Content Include="Client\Documents.aspx" />
+    <Content Include="Client\EditProfile.aspx" />
+    <Content Include="Client\FAQ.aspx" />
+    <Content Include="Client\Feedback.aspx" />
+    <Content Include="Client\ForgotPassword.aspx" />
+    <Content Include="Client\GSTReturn.aspx" />
+    <Content Include="Client\Home.aspx" />
+    <Content Include="Client\IncomeTaxReturn.aspx" />
+    <Content Include="Client\Login.aspx" />
+    <Content Include="Client\NewPayment.aspx" />
+    <Content Include="Client\Notifications.aspx" />
+    <Content Include="Client\NotificationSetting.aspx" />
+    <Content Include="Client\Payment.aspx" />
+    <Content Include="Client\PaymentHistory.aspx" />
+    <Content Include="Client\PrivacyPolicy.aspx" />
+    <Content Include="Client\Profile.aspx" />
+    <Content Include="Client\ProgressReport.aspx" />
+    <Content Include="Client\RateUs.aspx" />
+    <Content Include="Client\ReceivedDocuments.aspx" />
+    <Content Include="Client\Services.aspx" />
+    <Content Include="Client\ServicesProgress.aspx" />
+    <Content Include="Client\Settings.aspx" />
+    <Content Include="Client\SignUp.aspx" />
+    <Content Include="Client\Splash.aspx" />
+    <Content Include="Client\TCSReturns.aspx" />
+    <Content Include="Client\TDSReturn.aspx" />
+    <Content Include="Client\TermsAndConditions.aspx" />
+    <Content Include="Client\TicketProgress.aspx" />
+    <Content Include="Client\TicketRaise.aspx" />
+    <Content Include="Client\UserGuide.aspx" />
+    <Content Include="Client\Verification.aspx" />
+    <Content Include="Client\Logout.aspx" />
+    <Content Include="Client\ResetPassword.aspx" />
+    <Content Include="DocumentViewer.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CA\AboutUs.aspx.cs">
+      <DependentUpon>AboutUs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AboutUs.aspx.designer.cs">
+      <DependentUpon>AboutUs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\AccountingServices.aspx.cs">
+      <DependentUpon>AccountingServices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AccountingServices.aspx.designer.cs">
+      <DependentUpon>AccountingServices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\AddCalendar.aspx.cs">
+      <DependentUpon>AddCalendar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AddCalendar.aspx.designer.cs">
+      <DependentUpon>AddCalendar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\AddClient.aspx.cs">
+      <DependentUpon>AddClient.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AddClient.aspx.designer.cs">
+      <DependentUpon>AddClient.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\AddDocument.aspx.cs">
+      <DependentUpon>AddDocument.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AddDocument.aspx.designer.cs">
+      <DependentUpon>AddDocument.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\AddNotification.aspx.cs">
+      <DependentUpon>AddNotification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AddNotification.aspx.designer.cs">
+      <DependentUpon>AddNotification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\AddServices.aspx.cs">
+      <DependentUpon>AddServices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AddServices.aspx.designer.cs">
+      <DependentUpon>AddServices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Appointment.aspx.cs">
+      <DependentUpon>Appointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Appointment.aspx.designer.cs">
+      <DependentUpon>Appointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\AppointmentClient.aspx.cs">
+      <DependentUpon>AppointmentClient.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AppointmentClient.aspx.designer.cs">
+      <DependentUpon>AppointmentClient.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\AppointmentProgress.aspx.cs">
+      <DependentUpon>AppointmentProgress.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\AppointmentProgress.aspx.designer.cs">
+      <DependentUpon>AppointmentProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Calendar.aspx.cs">
+      <DependentUpon>Calendar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Calendar.aspx.designer.cs">
+      <DependentUpon>Calendar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\CalendarClient.aspx.cs">
+      <DependentUpon>CalendarClient.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\CalendarClient.aspx.designer.cs">
+      <DependentUpon>CalendarClient.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\ChangePassword.aspx.cs">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\ChangePassword.aspx.designer.cs">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\ClientProfile.aspx.cs">
+      <DependentUpon>ClientProfile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\ClientProfile.aspx.designer.cs">
+      <DependentUpon>ClientProfile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Clients.aspx.cs">
+      <DependentUpon>Clients.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Clients.aspx.designer.cs">
+      <DependentUpon>Clients.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\ContactUs.aspx.cs">
+      <DependentUpon>ContactUs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\ContactUs.aspx.designer.cs">
+      <DependentUpon>ContactUs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\DocumentProgress.aspx.cs">
+      <DependentUpon>DocumentProgress.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\DocumentProgress.aspx.designer.cs">
+      <DependentUpon>DocumentProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Documents.aspx.cs">
+      <DependentUpon>Documents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Documents.aspx.designer.cs">
+      <DependentUpon>Documents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\DocumentsVerification.aspx.cs">
+      <DependentUpon>DocumentsVerification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\DocumentsVerification.aspx.designer.cs">
+      <DependentUpon>DocumentsVerification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\EditProfile.aspx.cs">
+      <DependentUpon>EditProfile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\EditProfile.aspx.designer.cs">
+      <DependentUpon>EditProfile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\FAQ.aspx.cs">
+      <DependentUpon>FAQ.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\FAQ.aspx.designer.cs">
+      <DependentUpon>FAQ.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Feedback.aspx.cs">
+      <DependentUpon>Feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Feedback.aspx.designer.cs">
+      <DependentUpon>Feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\ForgotPassword.aspx.cs">
+      <DependentUpon>ForgotPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\ForgotPassword.aspx.designer.cs">
+      <DependentUpon>ForgotPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\GSTReturns.aspx.cs">
+      <DependentUpon>GSTReturns.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\GSTReturns.aspx.designer.cs">
+      <DependentUpon>GSTReturns.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\IncomeTaxReturn.aspx.cs">
+      <DependentUpon>IncomeTaxReturn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\IncomeTaxReturn.aspx.designer.cs">
+      <DependentUpon>IncomeTaxReturn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\NotificationClient.aspx.cs">
+      <DependentUpon>NotificationClient.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\NotificationClient.aspx.designer.cs">
+      <DependentUpon>NotificationClient.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\NotificationPush.aspx.cs">
+      <DependentUpon>NotificationPush.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\NotificationPush.aspx.designer.cs">
+      <DependentUpon>NotificationPush.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Notifications.aspx.cs">
+      <DependentUpon>Notifications.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Notifications.aspx.designer.cs">
+      <DependentUpon>Notifications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\NotificationSetting.aspx.cs">
+      <DependentUpon>NotificationSetting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\NotificationSetting.aspx.designer.cs">
+      <DependentUpon>NotificationSetting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\PaymentCompleted.aspx.cs">
+      <DependentUpon>PaymentCompleted.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\PaymentCompleted.aspx.designer.cs">
+      <DependentUpon>PaymentCompleted.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\PaymentPending.aspx.cs">
+      <DependentUpon>PaymentPending.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\PaymentPending.aspx.designer.cs">
+      <DependentUpon>PaymentPending.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\PrivacyPolicy.aspx.cs">
+      <DependentUpon>PrivacyPolicy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\PrivacyPolicy.aspx.designer.cs">
+      <DependentUpon>PrivacyPolicy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Profile.aspx.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Profile.aspx.designer.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\ProgressReport.aspx.cs">
+      <DependentUpon>ProgressReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\ProgressReport.aspx.designer.cs">
+      <DependentUpon>ProgressReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\RateUs.aspx.cs">
+      <DependentUpon>RateUs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\RateUs.aspx.designer.cs">
+      <DependentUpon>RateUs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\ServicesProgress.aspx.cs">
+      <DependentUpon>ServicesProgress.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\ServicesProgress.aspx.designer.cs">
+      <DependentUpon>ServicesProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\SharedDocuments.aspx.cs">
+      <DependentUpon>SharedDocuments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\SharedDocuments.aspx.designer.cs">
+      <DependentUpon>SharedDocuments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\SignUp.aspx.cs">
+      <DependentUpon>SignUp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\SignUp.aspx.designer.cs">
+      <DependentUpon>SignUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Splash.aspx.cs">
+      <DependentUpon>Splash.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Splash.aspx.designer.cs">
+      <DependentUpon>Splash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\TCSReturns.aspx.cs">
+      <DependentUpon>TCSReturns.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\TCSReturns.aspx.designer.cs">
+      <DependentUpon>TCSReturns.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\TDSReturns.aspx.cs">
+      <DependentUpon>TDSReturns.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\TDSReturns.aspx.designer.cs">
+      <DependentUpon>TDSReturns.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\TermsAndConditions.aspx.cs">
+      <DependentUpon>TermsAndConditions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\TermsAndConditions.aspx.designer.cs">
+      <DependentUpon>TermsAndConditions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\TicketClient.aspx.cs">
+      <DependentUpon>TicketClient.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\TicketClient.aspx.designer.cs">
+      <DependentUpon>TicketClient.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\TicketProgress.aspx.cs">
+      <DependentUpon>TicketProgress.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\TicketProgress.aspx.designer.cs">
+      <DependentUpon>TicketProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\TicketRaise.aspx.cs">
+      <DependentUpon>TicketRaise.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\TicketRaise.aspx.designer.cs">
+      <DependentUpon>TicketRaise.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\UserGuide.aspx.cs">
+      <DependentUpon>UserGuide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\UserGuide.aspx.designer.cs">
+      <DependentUpon>UserGuide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Verification.aspx.cs">
+      <DependentUpon>Verification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Verification.aspx.designer.cs">
+      <DependentUpon>Verification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\Logout.aspx.designer.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CA\ResetPassword.aspx.cs">
+      <DependentUpon>ResetPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CA\ResetPassword.aspx.designer.cs">
+      <DependentUpon>ResetPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\AboutUs.aspx.cs">
+      <DependentUpon>AboutUs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\AboutUs.aspx.designer.cs">
+      <DependentUpon>AboutUs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\AccountingServices.aspx.cs">
+      <DependentUpon>AccountingServices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\AccountingServices.aspx.designer.cs">
+      <DependentUpon>AccountingServices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Appointment.aspx.cs">
+      <DependentUpon>Appointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Appointment.aspx.designer.cs">
+      <DependentUpon>Appointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\AppointmentsProgress.aspx.cs">
+      <DependentUpon>AppointmentsProgress.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\AppointmentsProgress.aspx.designer.cs">
+      <DependentUpon>AppointmentsProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Calendar.aspx.cs">
+      <DependentUpon>Calendar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Calendar.aspx.designer.cs">
+      <DependentUpon>Calendar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\ChangePassword.aspx.cs">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\ChangePassword.aspx.designer.cs">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\ContactUs.aspx.cs">
+      <DependentUpon>ContactUs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\ContactUs.aspx.designer.cs">
+      <DependentUpon>ContactUs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\content\site.css.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\content\site.css.designer.cs">
+      <DependentUpon>site.css.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Documents.aspx.cs">
+      <DependentUpon>Documents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Documents.aspx.designer.cs">
+      <DependentUpon>Documents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\EditProfile.aspx.cs">
+      <DependentUpon>EditProfile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\EditProfile.aspx.designer.cs">
+      <DependentUpon>EditProfile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\FAQ.aspx.cs">
+      <DependentUpon>FAQ.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\FAQ.aspx.designer.cs">
+      <DependentUpon>FAQ.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Feedback.aspx.cs">
+      <DependentUpon>Feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Feedback.aspx.designer.cs">
+      <DependentUpon>Feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\ForgotPassword.aspx.cs">
+      <DependentUpon>ForgotPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\ForgotPassword.aspx.designer.cs">
+      <DependentUpon>ForgotPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\GSTReturn.aspx.cs">
+      <DependentUpon>GSTReturn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\GSTReturn.aspx.designer.cs">
+      <DependentUpon>GSTReturn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Home.aspx.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Home.aspx.designer.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\IncomeTaxReturn.aspx.cs">
+      <DependentUpon>IncomeTaxReturn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\IncomeTaxReturn.aspx.designer.cs">
+      <DependentUpon>IncomeTaxReturn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Main.Master.cs">
+      <DependentUpon>Main.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Main.Master.designer.cs">
+      <DependentUpon>Main.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Client\NewPayment.aspx.cs">
+      <DependentUpon>NewPayment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\NewPayment.aspx.designer.cs">
+      <DependentUpon>NewPayment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Notifications.aspx.cs">
+      <DependentUpon>Notifications.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Notifications.aspx.designer.cs">
+      <DependentUpon>Notifications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\NotificationSetting.aspx.cs">
+      <DependentUpon>NotificationSetting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\NotificationSetting.aspx.designer.cs">
+      <DependentUpon>NotificationSetting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Payment.aspx.cs">
+      <DependentUpon>Payment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Payment.aspx.designer.cs">
+      <DependentUpon>Payment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\PaymentHistory.aspx.cs">
+      <DependentUpon>PaymentHistory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\PaymentHistory.aspx.designer.cs">
+      <DependentUpon>PaymentHistory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\PrivacyPolicy.aspx.cs">
+      <DependentUpon>PrivacyPolicy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\PrivacyPolicy.aspx.designer.cs">
+      <DependentUpon>PrivacyPolicy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Profile.aspx.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Profile.aspx.designer.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\ProgressReport.aspx.cs">
+      <DependentUpon>ProgressReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\ProgressReport.aspx.designer.cs">
+      <DependentUpon>ProgressReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\RateUs.aspx.cs">
+      <DependentUpon>RateUs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\RateUs.aspx.designer.cs">
+      <DependentUpon>RateUs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\ReceivedDocuments.aspx.cs">
+      <DependentUpon>ReceivedDocuments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\ReceivedDocuments.aspx.designer.cs">
+      <DependentUpon>ReceivedDocuments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Services.aspx.cs">
+      <DependentUpon>Services.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Services.aspx.designer.cs">
+      <DependentUpon>Services.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\ServicesProgress.aspx.cs">
+      <DependentUpon>ServicesProgress.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\ServicesProgress.aspx.designer.cs">
+      <DependentUpon>ServicesProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Settings.aspx.cs">
+      <DependentUpon>Settings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Settings.aspx.designer.cs">
+      <DependentUpon>Settings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\SignUp.aspx.cs">
+      <DependentUpon>SignUp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\SignUp.aspx.designer.cs">
+      <DependentUpon>SignUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Splash.aspx.cs">
+      <DependentUpon>Splash.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Splash.aspx.designer.cs">
+      <DependentUpon>Splash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\TCSReturns.aspx.cs">
+      <DependentUpon>TCSReturns.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\TCSReturns.aspx.designer.cs">
+      <DependentUpon>TCSReturns.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\TDSReturn.aspx.cs">
+      <DependentUpon>TDSReturn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\TDSReturn.aspx.designer.cs">
+      <DependentUpon>TDSReturn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\TermsAndConditions.aspx.cs">
+      <DependentUpon>TermsAndConditions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\TermsAndConditions.aspx.designer.cs">
+      <DependentUpon>TermsAndConditions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\TicketProgress.aspx.cs">
+      <DependentUpon>TicketProgress.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\TicketProgress.aspx.designer.cs">
+      <DependentUpon>TicketProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\TicketRaise.aspx.cs">
+      <DependentUpon>TicketRaise.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\TicketRaise.aspx.designer.cs">
+      <DependentUpon>TicketRaise.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\UserGuide.aspx.cs">
+      <DependentUpon>UserGuide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\UserGuide.aspx.designer.cs">
+      <DependentUpon>UserGuide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Verification.aspx.cs">
+      <DependentUpon>Verification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Verification.aspx.designer.cs">
+      <DependentUpon>Verification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\Logout.aspx.designer.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Client\ResetPassword.aspx.cs">
+      <DependentUpon>ResetPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Client\ResetPassword.aspx.designer.cs">
+      <DependentUpon>ResetPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DocumentViewer.aspx.cs">
+      <DependentUpon>DocumentViewer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DocumentViewer.aspx.designer.cs">
+      <DependentUpon>DocumentViewer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DatabaseConnection.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Client\Main.Master" />
+    <Content Include="CA\Site.Master" />
+    <None Include="E_Accounting_SQLServer_Database.sql" />
+    <None Include="packages.config" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != '' and Exists('$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets')" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>63171</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44337/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+</Project>

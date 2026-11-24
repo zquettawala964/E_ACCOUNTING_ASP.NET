@@ -1,0 +1,2427 @@
+{
+	"_type": "Project",
+	"_id": "PROJ_GOV_HEALTH_01",
+	"name": "Government Health Doctor Management",
+	"ownedElements": [
+		{
+			"_type": "UMLModel",
+			"_id": "MODEL_DESIGN_01",
+			"_parent": {
+				"$ref": "PROJ_GOV_HEALTH_01"
+			},
+			"name": "Model",
+			"ownedElements": [
+				{
+					"_type": "UMLPackageDiagram",
+					"_id": "DIAG_PKG_01",
+					"_parent": {
+						"$ref": "MODEL_DESIGN_01"
+					},
+					"name": "Doctor Management Package Diagram",
+					"defaultDiagram": true,
+					"ownedViews": [
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_PRES",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_PRES"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_PRES_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_PRES"
+									},
+									"model": {
+										"$ref": "PKG_PRES"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_NC"
+											},
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 65,
+											"top": 62,
+											"width": 811,
+											"height": 13,
+											"text": "Presentation"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 73.67724609375,
+											"height": 13,
+											"text": "(from Model)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 60,
+									"top": 55,
+									"width": 821,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_PRES_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_PRES_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_PRES_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_PRES_PR"
+									}
+								}
+							],
+							"containedViews": [
+								{
+									"$ref": "VIEW_PKG_PRES_PATIENT"
+								},
+								{
+									"$ref": "VIEW_PKG_PRES_DOCTOR"
+								},
+								{
+									"$ref": "VIEW_PKG_PRES_ADMIN"
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 60,
+							"top": 40,
+							"width": 820,
+							"height": 130,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_PRES_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_PRES_PATIENT",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_PRES_PATIENT"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_PRES_PATIENT_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_PRES_PATIENT"
+									},
+									"model": {
+										"$ref": "PKG_PRES_PATIENT"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_PATIENT_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_PATIENT_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_PATIENT_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_PATIENT_NC"
+											},
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 90,
+											"top": 112,
+											"width": 211,
+											"height": 13,
+											"text": "Citizen / Patient Portal"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_PATIENT_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_PATIENT_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 111.26171875,
+											"height": 13,
+											"text": "(from Presentation)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_PATIENT_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_PATIENT_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 85,
+									"top": 105,
+									"width": 221,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_PRES_PATIENT_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_PRES_PATIENT_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_PRES_PATIENT_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_PRES_PATIENT_PR"
+									}
+								}
+							],
+							"containerView": {
+								"$ref": "VIEW_PKG_PRES"
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 85,
+							"top": 90,
+							"width": 220,
+							"height": 60,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_PRES_PATIENT_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_PRES_DOCTOR",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_PRES_DOCTOR"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_PRES_DOCTOR_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_PRES_DOCTOR"
+									},
+									"model": {
+										"$ref": "PKG_PRES_DOCTOR"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_DOCTOR_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_DOCTOR_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_DOCTOR_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_DOCTOR_NC"
+											},
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 365,
+											"top": 112,
+											"width": 211,
+											"height": 13,
+											"text": "Doctor Portal"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_DOCTOR_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_DOCTOR_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 111.26171875,
+											"height": 13,
+											"text": "(from Presentation)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_DOCTOR_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_DOCTOR_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 360,
+									"top": 105,
+									"width": 221,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_PRES_DOCTOR_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_PRES_DOCTOR_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_PRES_DOCTOR_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_PRES_DOCTOR_PR"
+									}
+								}
+							],
+							"containerView": {
+								"$ref": "VIEW_PKG_PRES"
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 360,
+							"top": 90,
+							"width": 220,
+							"height": 60,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_PRES_DOCTOR_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_PRES_ADMIN",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_PRES_ADMIN"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_PRES_ADMIN_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_PRES_ADMIN"
+									},
+									"model": {
+										"$ref": "PKG_PRES_ADMIN"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_ADMIN_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_ADMIN_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_ADMIN_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_ADMIN_NC"
+											},
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 640,
+											"top": 112,
+											"width": 211,
+											"height": 13,
+											"text": "Health Ministry Admin"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_ADMIN_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_ADMIN_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 111.26171875,
+											"height": 13,
+											"text": "(from Presentation)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_PRES_ADMIN_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_PRES_ADMIN_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 635,
+									"top": 105,
+									"width": 221,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_PRES_ADMIN_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_PRES_ADMIN_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_PRES_ADMIN_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_PRES_ADMIN_PR"
+									}
+								}
+							],
+							"containerView": {
+								"$ref": "VIEW_PKG_PRES"
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 635,
+							"top": 90,
+							"width": 220,
+							"height": 60,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_PRES_ADMIN_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_AUTH",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_AUTH"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_AUTH_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_AUTH"
+									},
+									"model": {
+										"$ref": "PKG_AUTH"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_AUTH_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_AUTH_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_AUTH_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_AUTH_NC"
+											},
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 65,
+											"top": 262,
+											"width": 166,
+											"height": 13,
+											"text": "Auth & Security"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_AUTH_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_AUTH_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 73.67724609375,
+											"height": 13,
+											"text": "(from Model)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_AUTH_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_AUTH_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 60,
+									"top": 255,
+									"width": 176,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_AUTH_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_AUTH_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_AUTH_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_AUTH_PR"
+									}
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 60,
+							"top": 240,
+							"width": 175,
+							"height": 95,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_AUTH_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_REPORTS",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_REPORTS"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_REPORTS_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_REPORTS"
+									},
+									"model": {
+										"$ref": "PKG_REPORTS"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_REPORTS_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_REPORTS_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_REPORTS_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_REPORTS_NC"
+											},
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 270,
+											"top": 262,
+											"width": 176,
+											"height": 13,
+											"text": "Reports & Oversight"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_REPORTS_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_REPORTS_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 73.67724609375,
+											"height": 13,
+											"text": "(from Model)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_REPORTS_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_REPORTS_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 265,
+									"top": 255,
+									"width": 186,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_REPORTS_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_REPORTS_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_REPORTS_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_REPORTS_PR"
+									}
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 265,
+							"top": 240,
+							"width": 185,
+							"height": 95,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_REPORTS_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_DOCTOR",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_DOCTOR_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_DOCTOR"
+									},
+									"model": {
+										"$ref": "PKG_DOCTOR"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_DOCTOR_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_DOCTOR_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_DOCTOR_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_DOCTOR_NC"
+											},
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 485,
+											"top": 262,
+											"width": 181,
+											"height": 13,
+											"text": "Doctor Management"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_DOCTOR_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_DOCTOR_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 73.67724609375,
+											"height": 13,
+											"text": "(from Model)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_DOCTOR_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_DOCTOR_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 480,
+									"top": 255,
+									"width": 191,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_DOCTOR_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_DOCTOR_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_DOCTOR_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_DOCTOR_PR"
+									}
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 480,
+							"top": 240,
+							"width": 190,
+							"height": 95,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_DOCTOR_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_APPT",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_APPT"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_APPT_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_APPT"
+									},
+									"model": {
+										"$ref": "PKG_APPT"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_APPT_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_APPT_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_APPT_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_APPT_NC"
+											},
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 705,
+											"top": 262,
+											"width": 171,
+											"height": 13,
+											"text": "Appointments & Care"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_APPT_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_APPT_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 73.67724609375,
+											"height": 13,
+											"text": "(from Model)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_APPT_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_APPT_NC"
+											},
+											"visible": false,
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 700,
+									"top": 255,
+									"width": 181,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_APPT_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_APPT_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_APPT_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_APPT_PR"
+									}
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 700,
+							"top": 240,
+							"width": 180,
+							"height": 95,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_APPT_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_DATA",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_DATA"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_DATA_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_DATA"
+									},
+									"model": {
+										"$ref": "PKG_DATA"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_DATA_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_DATA_NC"
+											},
+											"visible": false,
+											"fillColor": "$slate2",
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_DATA_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_DATA_NC"
+											},
+											"fillColor": "$slate2",
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 65,
+											"top": 437,
+											"width": 446,
+											"height": 13,
+											"text": "Data & Persistence"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_DATA_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_DATA_NC"
+											},
+											"visible": false,
+											"fillColor": "$slate2",
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 73.67724609375,
+											"height": 13,
+											"text": "(from Model)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_DATA_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_DATA_NC"
+											},
+											"visible": false,
+											"fillColor": "$slate2",
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"fillColor": "$slate2",
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 60,
+									"top": 430,
+									"width": 456,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_DATA_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_DATA_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_DATA_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_DATA_PR"
+									}
+								}
+							],
+							"fillColor": "$slate2",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 60,
+							"top": 415,
+							"width": 455,
+							"height": 95,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_DATA_NC"
+							}
+						},
+						{
+							"_type": "UMLPackageView",
+							"_id": "VIEW_PKG_EXT",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "PKG_EXT"
+							},
+							"subViews": [
+								{
+									"_type": "UMLNameCompartmentView",
+									"_id": "VIEW_PKG_EXT_NC",
+									"_parent": {
+										"$ref": "VIEW_PKG_EXT"
+									},
+									"model": {
+										"$ref": "PKG_EXT"
+									},
+									"subViews": [
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_EXT_ST",
+											"_parent": {
+												"$ref": "VIEW_PKG_EXT_NC"
+											},
+											"visible": false,
+											"fillColor": "$slate2",
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_EXT_NM",
+											"_parent": {
+												"$ref": "VIEW_PKG_EXT_NC"
+											},
+											"fillColor": "$slate2",
+											"font": "Arial;13;1",
+											"parentStyle": true,
+											"left": 565,
+											"top": 437,
+											"width": 311,
+											"height": 13,
+											"text": "External Gov Services"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_EXT_NS",
+											"_parent": {
+												"$ref": "VIEW_PKG_EXT_NC"
+											},
+											"visible": false,
+											"fillColor": "$slate2",
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"width": 73.67724609375,
+											"height": 13,
+											"text": "(from Model)"
+										},
+										{
+											"_type": "LabelView",
+											"_id": "VIEW_PKG_EXT_PR",
+											"_parent": {
+												"$ref": "VIEW_PKG_EXT_NC"
+											},
+											"visible": false,
+											"fillColor": "$slate2",
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"height": 13
+										}
+									],
+									"fillColor": "$slate2",
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 560,
+									"top": 430,
+									"width": 321,
+									"height": 25,
+									"stereotypeLabel": {
+										"$ref": "VIEW_PKG_EXT_ST"
+									},
+									"nameLabel": {
+										"$ref": "VIEW_PKG_EXT_NM"
+									},
+									"namespaceLabel": {
+										"$ref": "VIEW_PKG_EXT_NS"
+									},
+									"propertyLabel": {
+										"$ref": "VIEW_PKG_EXT_PR"
+									}
+								}
+							],
+							"fillColor": "$slate2",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 560,
+							"top": 415,
+							"width": 320,
+							"height": 95,
+							"nameCompartment": {
+								"$ref": "VIEW_PKG_EXT_NC"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_PRES_AUTH",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_PRES_AUTH"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_AUTH_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_AUTH"
+									},
+									"model": {
+										"$ref": "DEP_PRES_AUTH"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 271,
+									"top": 212,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_AUTH"
+									},
+									"edgePosition": 1,
+									"text": "«use»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_AUTH_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_AUTH"
+									},
+									"model": {
+										"$ref": "DEP_PRES_AUTH"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 299,
+									"top": 212,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_AUTH"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_AUTH_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_AUTH"
+									},
+									"model": {
+										"$ref": "DEP_PRES_AUTH"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 299,
+									"top": 212,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_AUTH"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_AUTH"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_PRES"
+							},
+							"lineStyle": 1,
+							"points": "353:171;232:239",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_PRES_AUTH_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_PRES_AUTH_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_PRES_AUTH_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_PRES_REP",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_PRES_REP"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_REP_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_REP"
+									},
+									"model": {
+										"$ref": "DEP_PRES_REP"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 392,
+									"top": 206,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_REP"
+									},
+									"edgePosition": 1,
+									"text": "«use»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_REP_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_REP"
+									},
+									"model": {
+										"$ref": "DEP_PRES_REP"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 420,
+									"top": 206,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_REP"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_REP_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_REP"
+									},
+									"model": {
+										"$ref": "DEP_PRES_REP"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 420,
+									"top": 206,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_REP"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_REPORTS"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_PRES"
+							},
+							"lineStyle": 1,
+							"points": "429:171;387:239",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_PRES_REP_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_PRES_REP_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_PRES_REP_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_PRES_DOC",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_PRES_DOC"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_DOC_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_DOC"
+									},
+									"model": {
+										"$ref": "DEP_PRES_DOC"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 511,
+									"top": 191,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_DOC"
+									},
+									"edgePosition": 1,
+									"text": "«use»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_DOC_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_DOC"
+									},
+									"model": {
+										"$ref": "DEP_PRES_DOC"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 539,
+									"top": 191,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_DOC"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_DOC_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_DOC"
+									},
+									"model": {
+										"$ref": "DEP_PRES_DOC"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 539,
+									"top": 191,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_DOC"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_DOCTOR"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_PRES"
+							},
+							"lineStyle": 1,
+							"points": "508:171;547:239",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_PRES_DOC_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_PRES_DOC_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_PRES_DOC_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_PRES_APP",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_PRES_APP"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_APP_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_APP"
+									},
+									"model": {
+										"$ref": "DEP_PRES_APP"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 625,
+									"top": 185,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_APP"
+									},
+									"edgePosition": 1,
+									"text": "«use»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_APP_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_APP"
+									},
+									"model": {
+										"$ref": "DEP_PRES_APP"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 653,
+									"top": 185,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_APP"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_PRES_APP_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_PRES_APP"
+									},
+									"model": {
+										"$ref": "DEP_PRES_APP"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 653,
+									"top": 185,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_PRES_APP"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_APPT"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_PRES"
+							},
+							"lineStyle": 1,
+							"points": "586:171;706:239",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_PRES_APP_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_PRES_APP_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_PRES_APP_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_AUTH_DATA",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_AUTH_DATA"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_AUTH_DATA_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_AUTH_DATA"
+									},
+									"model": {
+										"$ref": "DEP_AUTH_DATA"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 200,
+									"top": 359,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_AUTH_DATA"
+									},
+									"edgePosition": 1,
+									"text": "«access»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_AUTH_DATA_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_AUTH_DATA"
+									},
+									"model": {
+										"$ref": "DEP_AUTH_DATA"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 228,
+									"top": 359,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_AUTH_DATA"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_AUTH_DATA_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_AUTH_DATA"
+									},
+									"model": {
+										"$ref": "DEP_AUTH_DATA"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 228,
+									"top": 359,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_AUTH_DATA"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_DATA"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_AUTH"
+							},
+							"lineStyle": 1,
+							"points": "186:336;249:414",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_AUTH_DATA_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_AUTH_DATA_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_AUTH_DATA_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_REP_DATA",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_REP_DATA"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_REP_DATA_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_REP_DATA"
+									},
+									"model": {
+										"$ref": "DEP_REP_DATA"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 307,
+									"top": 374,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_REP_DATA"
+									},
+									"edgePosition": 1,
+									"text": "«access»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_REP_DATA_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_REP_DATA"
+									},
+									"model": {
+										"$ref": "DEP_REP_DATA"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 335,
+									"top": 374,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_REP_DATA"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_REP_DATA_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_REP_DATA"
+									},
+									"model": {
+										"$ref": "DEP_REP_DATA"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 335,
+									"top": 374,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_REP_DATA"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_DATA"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_REPORTS"
+							},
+							"lineStyle": 1,
+							"points": "337:336;306:414",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_REP_DATA_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_REP_DATA_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_REP_DATA_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_DOC_DATA",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_DOC_DATA"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_DOC_DATA_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_DOC_DATA"
+									},
+									"model": {
+										"$ref": "DEP_DOC_DATA"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 409,
+									"top": 381,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_DOC_DATA"
+									},
+									"edgePosition": 1,
+									"text": "«access»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_DOC_DATA_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_DOC_DATA"
+									},
+									"model": {
+										"$ref": "DEP_DOC_DATA"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 437,
+									"top": 381,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_DOC_DATA"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_DOC_DATA_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_DOC_DATA"
+									},
+									"model": {
+										"$ref": "DEP_DOC_DATA"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 437,
+									"top": 381,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_DOC_DATA"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_DATA"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_DOCTOR"
+							},
+							"lineStyle": 1,
+							"points": "494:336;366:414",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_DOC_DATA_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_DOC_DATA_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_DOC_DATA_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_DOC_EXT",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_DOC_EXT"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_DOC_EXT_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_DOC_EXT"
+									},
+									"model": {
+										"$ref": "DEP_DOC_EXT"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 631,
+									"top": 359,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_DOC_EXT"
+									},
+									"edgePosition": 1,
+									"text": "«import»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_DOC_EXT_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_DOC_EXT"
+									},
+									"model": {
+										"$ref": "DEP_DOC_EXT"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 659,
+									"top": 359,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_DOC_EXT"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_DOC_EXT_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_DOC_EXT"
+									},
+									"model": {
+										"$ref": "DEP_DOC_EXT"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 659,
+									"top": 359,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_DOC_EXT"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_EXT"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_DOCTOR"
+							},
+							"lineStyle": 1,
+							"points": "616:336;680:414",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_DOC_EXT_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_DOC_EXT_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_DOC_EXT_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_APP_DATA",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_APP_DATA"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_APP_DATA_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_APP_DATA"
+									},
+									"model": {
+										"$ref": "DEP_APP_DATA"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 593,
+									"top": 389,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_APP_DATA"
+									},
+									"edgePosition": 1,
+									"text": "«access»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_APP_DATA_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_APP_DATA"
+									},
+									"model": {
+										"$ref": "DEP_APP_DATA"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 621,
+									"top": 389,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_APP_DATA"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_APP_DATA_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_APP_DATA"
+									},
+									"model": {
+										"$ref": "DEP_APP_DATA"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 621,
+									"top": 389,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_APP_DATA"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_DATA"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_APPT"
+							},
+							"lineStyle": 1,
+							"points": "764:336;740:380;505:380;415:414",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_APP_DATA_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_APP_DATA_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_APP_DATA_PR"
+							}
+						},
+						{
+							"_type": "UMLDependencyView",
+							"_id": "VIEW_DEP_APP_EXT",
+							"_parent": {
+								"$ref": "DIAG_PKG_01"
+							},
+							"model": {
+								"$ref": "DEP_APP_EXT"
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_APP_EXT_ST",
+									"_parent": {
+										"$ref": "VIEW_DEP_APP_EXT"
+									},
+									"model": {
+										"$ref": "DEP_APP_EXT"
+									},
+									"font": "Arial;12;0",
+									"parentStyle": false,
+									"left": 740,
+									"top": 374,
+									"width": 56,
+									"height": 12,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_APP_EXT"
+									},
+									"edgePosition": 1,
+									"text": "«use»"
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_APP_EXT_NM",
+									"_parent": {
+										"$ref": "VIEW_DEP_APP_EXT"
+									},
+									"model": {
+										"$ref": "DEP_APP_EXT"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 768,
+									"top": 374,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_APP_EXT"
+									},
+									"edgePosition": 1
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "VIEW_DEP_APP_EXT_PR",
+									"_parent": {
+										"$ref": "VIEW_DEP_APP_EXT"
+									},
+									"model": {
+										"$ref": "DEP_APP_EXT"
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 768,
+									"top": 374,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "VIEW_DEP_APP_EXT"
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "VIEW_PKG_EXT"
+							},
+							"tail": {
+								"$ref": "VIEW_PKG_APPT"
+							},
+							"lineStyle": 1,
+							"points": "770:336;739:414",
+							"nameLabel": {
+								"$ref": "VIEW_DEP_APP_EXT_NM"
+							},
+							"stereotypeLabel": {
+								"$ref": "VIEW_DEP_APP_EXT_ST"
+							},
+							"propertyLabel": {
+								"$ref": "VIEW_DEP_APP_EXT_PR"
+							}
+						}
+					]
+				},
+				{
+					"_type": "UMLPackage",
+					"_id": "PKG_PRES",
+					"_parent": {
+						"$ref": "MODEL_DESIGN_01"
+					},
+					"name": "Presentation",
+					"ownedElements": [
+						{
+							"_type": "UMLPackage",
+							"_id": "PKG_PRES_PATIENT",
+							"_parent": {
+								"$ref": "PKG_PRES"
+							},
+							"name": "Citizen / Patient Portal"
+						},
+						{
+							"_type": "UMLPackage",
+							"_id": "PKG_PRES_DOCTOR",
+							"_parent": {
+								"$ref": "PKG_PRES"
+							},
+							"name": "Doctor Portal"
+						},
+						{
+							"_type": "UMLPackage",
+							"_id": "PKG_PRES_ADMIN",
+							"_parent": {
+								"$ref": "PKG_PRES"
+							},
+							"name": "Health Ministry Admin"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_PRES_AUTH",
+							"_parent": {
+								"$ref": "PKG_PRES"
+							},
+							"source": {
+								"$ref": "PKG_PRES"
+							},
+							"target": {
+								"$ref": "PKG_AUTH"
+							},
+							"stereotype": "use"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_PRES_REP",
+							"_parent": {
+								"$ref": "PKG_PRES"
+							},
+							"source": {
+								"$ref": "PKG_PRES"
+							},
+							"target": {
+								"$ref": "PKG_REPORTS"
+							},
+							"stereotype": "use"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_PRES_DOC",
+							"_parent": {
+								"$ref": "PKG_PRES"
+							},
+							"source": {
+								"$ref": "PKG_PRES"
+							},
+							"target": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"stereotype": "use"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_PRES_APP",
+							"_parent": {
+								"$ref": "PKG_PRES"
+							},
+							"source": {
+								"$ref": "PKG_PRES"
+							},
+							"target": {
+								"$ref": "PKG_APPT"
+							},
+							"stereotype": "use"
+						}
+					]
+				},
+				{
+					"_type": "UMLPackage",
+					"_id": "PKG_AUTH",
+					"_parent": {
+						"$ref": "MODEL_DESIGN_01"
+					},
+					"name": "Auth & Security",
+					"ownedElements": [
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_AUTH_SSO",
+							"_parent": {
+								"$ref": "PKG_AUTH"
+							},
+							"name": "GovSSOAuth"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_AUTH_RBAC",
+							"_parent": {
+								"$ref": "PKG_AUTH"
+							},
+							"name": "RoleAccessControl"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_AUTH_AUD",
+							"_parent": {
+								"$ref": "PKG_AUTH"
+							},
+							"name": "AuditInterceptor"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_AUTH_DATA",
+							"_parent": {
+								"$ref": "PKG_AUTH"
+							},
+							"source": {
+								"$ref": "PKG_AUTH"
+							},
+							"target": {
+								"$ref": "PKG_DATA"
+							},
+							"stereotype": "access"
+						}
+					]
+				},
+				{
+					"_type": "UMLPackage",
+					"_id": "PKG_REPORTS",
+					"_parent": {
+						"$ref": "MODEL_DESIGN_01"
+					},
+					"name": "Reports & Oversight",
+					"ownedElements": [
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_REP_STAFF",
+							"_parent": {
+								"$ref": "PKG_REPORTS"
+							},
+							"name": "StaffingAnalytics"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_REP_COMP",
+							"_parent": {
+								"$ref": "PKG_REPORTS"
+							},
+							"name": "DutyCompliance"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_REP_DASH",
+							"_parent": {
+								"$ref": "PKG_REPORTS"
+							},
+							"name": "MinistryDashboard"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_REP_DATA",
+							"_parent": {
+								"$ref": "PKG_REPORTS"
+							},
+							"source": {
+								"$ref": "PKG_REPORTS"
+							},
+							"target": {
+								"$ref": "PKG_DATA"
+							},
+							"stereotype": "access"
+						}
+					]
+				},
+				{
+					"_type": "UMLPackage",
+					"_id": "PKG_DOCTOR",
+					"_parent": {
+						"$ref": "MODEL_DESIGN_01"
+					},
+					"name": "Doctor Management",
+					"ownedElements": [
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_DOC_REG",
+							"_parent": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"name": "RegistrationService"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_DOC_LIC",
+							"_parent": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"name": "LicenseVerification"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_DOC_POST",
+							"_parent": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"name": "HospitalPosting"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_DOC_DATA",
+							"_parent": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"source": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"target": {
+								"$ref": "PKG_DATA"
+							},
+							"stereotype": "access"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_DOC_EXT",
+							"_parent": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"source": {
+								"$ref": "PKG_DOCTOR"
+							},
+							"target": {
+								"$ref": "PKG_EXT"
+							},
+							"stereotype": "import"
+						}
+					]
+				},
+				{
+					"_type": "UMLPackage",
+					"_id": "PKG_APPT",
+					"_parent": {
+						"$ref": "MODEL_DESIGN_01"
+					},
+					"name": "Appointments & Care",
+					"ownedElements": [
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_APP_ROSTER",
+							"_parent": {
+								"$ref": "PKG_APPT"
+							},
+							"name": "ShiftRosterManager"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_APP_BOOK",
+							"_parent": {
+								"$ref": "PKG_APPT"
+							},
+							"name": "AppointmentBooking"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_APP_ERX",
+							"_parent": {
+								"$ref": "PKG_APPT"
+							},
+							"name": "ConsultationAndERx"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_APP_DATA",
+							"_parent": {
+								"$ref": "PKG_APPT"
+							},
+							"source": {
+								"$ref": "PKG_APPT"
+							},
+							"target": {
+								"$ref": "PKG_DATA"
+							},
+							"stereotype": "access"
+						},
+						{
+							"_type": "UMLDependency",
+							"_id": "DEP_APP_EXT",
+							"_parent": {
+								"$ref": "PKG_APPT"
+							},
+							"source": {
+								"$ref": "PKG_APPT"
+							},
+							"target": {
+								"$ref": "PKG_EXT"
+							},
+							"stereotype": "use"
+						}
+					]
+				},
+				{
+					"_type": "UMLPackage",
+					"_id": "PKG_DATA",
+					"_parent": {
+						"$ref": "MODEL_DESIGN_01"
+					},
+					"name": "Data & Persistence",
+					"ownedElements": [
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_DATA_DOC",
+							"_parent": {
+								"$ref": "PKG_DATA"
+							},
+							"name": "DoctorRepository"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_DATA_FAC",
+							"_parent": {
+								"$ref": "PKG_DATA"
+							},
+							"name": "FacilityRepository"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_DATA_APP",
+							"_parent": {
+								"$ref": "PKG_DATA"
+							},
+							"name": "AppointmentRepository"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_DATA_AUD",
+							"_parent": {
+								"$ref": "PKG_DATA"
+							},
+							"name": "AuditLogRepository"
+						}
+					]
+				},
+				{
+					"_type": "UMLPackage",
+					"_id": "PKG_EXT",
+					"_parent": {
+						"$ref": "MODEL_DESIGN_01"
+					},
+					"name": "External Gov Services",
+					"ownedElements": [
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_EXT_MCI",
+							"_parent": {
+								"$ref": "PKG_EXT"
+							},
+							"name": "MedicalCouncilRegistryAPI"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_EXT_HID",
+							"_parent": {
+								"$ref": "PKG_EXT"
+							},
+							"name": "NationalHealthIDGateway"
+						},
+						{
+							"_type": "UMLClass",
+							"_id": "CLS_EXT_SMS",
+							"_parent": {
+								"$ref": "PKG_EXT"
+							},
+							"name": "NotificationGateway"
+						}
+					]
+				}
+			]
+		}
+	],
+	"documentVersion": 8
+}
